@@ -111,8 +111,8 @@ export function ArooHome() {
             <h1 data-hero-in className="mt-5 font-display text-5xl leading-[1.02] md:text-7xl">Temple-grade idols, cast by hand.</h1>
             <p data-hero-in className="mt-6 max-w-md text-ink-muted">Brass, copper, silver and Panchaloga deities made by third-generation sthapathis — or commissioned from your own reference.</p>
             <div data-hero-in className="mt-8 flex flex-wrap gap-3">
-              <a href="#shop" className="rounded-sm bg-bronze px-6 py-3 text-sm font-medium text-ink transition-opacity hover:opacity-90">Shop the collection</a>
-              <a href="#custom" className="rounded-sm border border-ink-border px-6 py-3 text-sm transition-colors hover:border-bronze hover:text-bronze">Commission an idol</a>
+              <a href="#shop" className="rounded-sm bg-bronze px-8 py-3.5 text-sm font-medium text-ink transition-opacity hover:opacity-90">Shop the collection</a>
+              <a href="#custom" className="rounded-sm border border-ink-border px-8 py-3.5 text-sm transition-colors hover:border-bronze hover:text-bronze">Commission an idol</a>
             </div>
             <div data-hero-in className="mt-10 flex items-center gap-3 text-sm text-ink-muted">
               <div className="flex text-bronze">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
@@ -123,7 +123,7 @@ export function ArooHome() {
             <div className="aspect-[4/5] overflow-hidden rounded-sm">
               <img data-hero-img src={heroImage} alt="Bronze Nataraja idol" className="h-[110%] w-full object-cover" width={1200} height={1600} />
             </div>
-            <div className="absolute -bottom-4 left-4 rounded-sm bg-background px-4 py-3 text-foreground shadow-archive">
+            <div className="absolute -bottom-4 left-4 rounded-sm bg-background px-5 py-4 text-foreground shadow-archive">
               <p className="font-label text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Featured</p>
               <p className="font-display text-lg">Ananda Nataraja · Panchaloga</p>
               <p className="text-sm text-bronze">{inr(34500)}</p>
@@ -172,7 +172,7 @@ export function ArooHome() {
           <h2 className="font-display text-4xl">Bestsellers</h2>
           <div className="flex flex-wrap gap-2 text-xs">
             {["All", ...materials].map((m, i) => (
-              <button key={m} className={`rounded-sm border px-3 py-1.5 transition-colors ${i === 0 ? "border-foreground bg-foreground text-background" : "border-border hover:border-bronze"}`}>{m}</button>
+              <button key={m} className={`rounded-sm border px-4 py-2 text-xs transition-colors ${i === 0 ? "border-foreground bg-foreground text-background" : "border-border hover:border-bronze"}`}>{m}</button>
             ))}
           </div>
         </div>
@@ -227,7 +227,7 @@ export function ArooHome() {
             <p className="font-label text-[11px] uppercase tracking-[0.28em] text-bronze">Custom idols</p>
             <h2 className="mt-4 font-display text-5xl leading-tight">Your deity, made exactly as you remember it.</h2>
             <p className="mt-5 text-ink-muted">Send a photo or sketch. We share a 3D preview for approval before any metal is poured. Typical lead time 3–5 weeks.</p>
-            <a href="mailto:hello@arooartifacts.com?subject=Custom%20idol" className="mt-8 inline-block rounded-sm bg-bronze px-6 py-3 text-sm font-medium text-ink">Request a quote</a>
+            <a href="mailto:hello@arooartifacts.com?subject=Custom%20idol" className="mt-8 inline-block rounded-sm bg-bronze px-8 py-3.5 text-sm font-medium text-ink">Request a quote</a>
           </div>
           <ol className="grid gap-px overflow-hidden rounded-sm bg-ink-border sm:grid-cols-2">
             {[["Share reference", "Photo, drawing, dimensions and preferred metal."], ["Approve 3D model", "Revisions until proportions are right."], ["Casting", "Lost-wax or 3D printed master, cast in our foundry."], ["Finish & ship", "Hand chasing, patina, insured delivery."]].map(([t, d], i) => (
@@ -280,7 +280,7 @@ export function ArooHome() {
         <p className="mt-3 text-sm text-muted-foreground">Monthly letter with new pieces and festival releases. No spam.</p>
         <form onSubmit={(e) => e.preventDefault()} className="mx-auto mt-6 flex max-w-md gap-2">
           <input type="email" required placeholder="Email address" className="flex-1 rounded-sm border border-border bg-background px-4 py-3 text-sm outline-none focus:border-bronze" />
-          <button className="rounded-sm bg-foreground px-5 text-sm text-background">Subscribe</button>
+          <button className="rounded-sm bg-foreground px-6 py-3 text-sm text-background">Subscribe</button>
         </form>
       </section>
 
