@@ -20,6 +20,14 @@ const process = [
 
 const materials = ["3D printed", "Brass", "Copper", "Silver", "Panchaloga"];
 
+const chapters = [
+  { id: "overture", numeral: "·", label: "Overture" },
+  { id: "archive", numeral: "I", label: "The archive" },
+  { id: "making", numeral: "II", label: "The making" },
+  { id: "atelier", numeral: "III", label: "The atelier" },
+  { id: "contact", numeral: "IV", label: "Correspondence" },
+];
+
 function Monogram() {
   return <span className="grid size-9 place-items-center border border-bronze font-display text-xl italic text-bronze">A</span>;
 }
@@ -33,6 +41,23 @@ export function ArooHome() {
     if (!element) return;
 
     const context = gsap.context(() => {
+      chapters.forEach((chapter, index) => {
+        const section = element.querySelector<HTMLElement>(`#${chapter.id}`);
+        if (!section) return;
+        ScrollTrigger.create({
+          trigger: section,
+          start: index === 0 ? "top top" : "top 55%",
+          end: "bottom 55%",
+          onToggle: (self) => { if (self.isActive) setActive(index); },
+        });
+      });
+
+      gsap.fromTo("[data-chapter-progress]", { scaleY: 0 }, {
+        scaleY: 1,
+        ease: "none",
+        scrollTrigger: { trigger: element, start: "top top", end: "bottom bottom", scrub: 0.4 },
+      });
+
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       gsap.from("[data-intro]", {
@@ -87,7 +112,18 @@ export function ArooHome() {
         {menuOpen && <nav className="mx-5 border-y border-ink-border bg-ink px-6 py-8 font-display text-3xl" aria-label="Mobile navigation"><div className="flex flex-col gap-5"><a href="#archive" onClick={() => setMenuOpen(false)}>Archive</a><a href="#making" onClick={() => setMenuOpen(false)}>Making</a><a href="#atelier" onClick={() => setMenuOpen(false)}>Atelier</a><a href="#contact" onClick={() => setMenuOpen(false)}>Commission</a></div></nav>}
       </header>
 
-      <section className="relative min-h-[860px] bg-ink text-ink-foreground lg:min-h-screen" aria-labelledby="hero-title">
+      <nav data-chapter-nav aria-label="Chapter index" className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 pr-6 md:flex xl:right-10">
+        <span data-chapter-progress aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 top-0 w-px origin-top scale-y-0 bg-bronze/70" />
+        {chapters.map((chapter, index) => (
+          <a key={chapter.id} href={`#${chapter.id}`} aria-current={active === index ? "location" : undefined} className={`group flex items-center gap-3 text-[9px] uppercase tracking-[0.24em] transition-colors duration-300 ${active === index ? "text-bronze" : "text-bronze/60 hover:text-bronze"}`}>
+            <span className={`font-display text-[11px] normal-case italic tracking-normal transition-opacity duration-300 ${active === index ? "opacity-100" : "opacity-0 group-hover:opacity-70"}`}>{chapter.label}</span>
+            <span aria-hidden="true" className={`h-px transition-all duration-300 ${active === index ? "w-7" : "w-3 group-hover:w-5"}`} />
+            <span className="w-5 text-right">{chapter.numeral}</span>
+          </a>
+        ))}
+      </nav>
+
+      <section id="overture" data-chapter className="relative min-h-[860px] bg-ink text-ink-foreground lg:min-h-screen" aria-labelledby="hero-title">
         <div className="absolute inset-0 opacity-30"><ThreeArtifact /></div>
         <div className="relative mx-auto grid min-h-[860px] max-w-[1600px] grid-cols-1 items-center px-5 pb-16 pt-32 md:px-10 lg:min-h-screen lg:grid-cols-12 lg:gap-0 lg:py-24">
           <div className="relative z-20 lg:col-span-5 lg:pr-8">
@@ -114,7 +150,7 @@ export function ArooHome() {
         </div>
       </section>
 
-      <section id="archive" className="bg-background py-28 md:py-44">
+      <section id="archive" data-chapter className="bg-background py-28 md:py-44">
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-4" data-reveal><p className="folio-index">Folio I · The archive</p><h2 className="mt-7 font-display text-6xl leading-[0.86] md:text-8xl">Matter<br /><em>remembers.</em></h2></div>
@@ -127,7 +163,7 @@ export function ArooHome() {
         </div>
       </section>
 
-      <section id="making" className="bg-ink py-28 text-ink-foreground md:py-44">
+      <section id="making" data-chapter className="bg-ink py-28 text-ink-foreground md:py-44">
         <div className="mx-auto max-w-[1500px] px-5 md:px-10">
           <div className="grid gap-16 lg:grid-cols-12">
             <div className="lg:col-span-7" data-reveal>
@@ -142,7 +178,7 @@ export function ArooHome() {
         </div>
       </section>
 
-      <section id="atelier" className="bg-background py-28 md:py-44">
+      <section id="atelier" data-chapter className="bg-background py-28 md:py-44">
         <div className="mx-auto grid max-w-[1500px] gap-16 px-5 md:px-10 lg:grid-cols-12">
           <figure className="relative h-[72vh] min-h-[560px] overflow-hidden lg:col-span-7" data-reveal><img data-parallax src={artisanImage} width={1600} height={1072} alt="Hands finishing the surface of a bronze deity" className="h-[115%] w-full object-cover" /><figcaption className="absolute right-0 top-0 bg-background px-5 py-4 text-[9px] uppercase tracking-[0.2em]">Hand finishing · Madurai atelier</figcaption></figure>
           <div className="flex flex-col justify-between lg:col-span-5 lg:py-12" data-reveal>
@@ -156,7 +192,7 @@ export function ArooHome() {
         <div className="mx-auto grid max-w-[1500px] gap-10 px-5 md:px-10 lg:grid-cols-12" data-reveal><p className="folio-index lg:col-span-3">Folio IV · Passage</p><h2 className="font-display text-5xl leading-none md:text-7xl lg:col-span-6">Made in India.<br /><em>Sent worldwide.</em></h2><p className="max-w-xs self-end leading-7 text-muted-foreground lg:col-span-3">Carefully packed, documented, and shipped across India and around the world.</p></div>
       </section>
 
-      <footer id="contact" className="bg-ink text-ink-foreground">
+      <footer id="contact" data-chapter className="bg-ink text-ink-foreground">
         <div className="mx-auto max-w-[1500px] px-5 pb-10 pt-28 md:px-10 md:pt-44">
           <p className="folio-index text-bronze">Private commissions · Open</p>
           <div className="mt-10 grid gap-16 border-b border-ink-border pb-24 lg:grid-cols-12 lg:items-end" data-reveal>
