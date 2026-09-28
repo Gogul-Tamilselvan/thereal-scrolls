@@ -167,7 +167,7 @@ export function ArooHome() {
       </section>
 
       {/* Bestsellers */}
-      <section id="shop" className="mx-auto max-w-7xl px-5 pb-16">
+      <section id="shop" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-16">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display text-4xl">Bestsellers</h2>
           <div className="flex flex-wrap gap-2 text-xs">
@@ -221,7 +221,7 @@ export function ArooHome() {
       </section>
 
       {/* Custom order */}
-      <section id="custom" className="bg-ink text-ink-foreground">
+      <section id="custom" className="scroll-mt-24 bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-[1fr_1.3fr]">
           <div data-reveal>
             <p className="font-label text-[11px] uppercase tracking-[0.28em] text-bronze">Custom idols</p>
@@ -285,7 +285,7 @@ export function ArooHome() {
       </section>
 
       {/* Footer */}
-      <footer id="contact" className="bg-ink text-ink-foreground">
+      <footer id="contact" className="scroll-mt-24 bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <p className="font-display text-2xl">Aroo <span className="italic text-bronze">Artifacts</span></p>
