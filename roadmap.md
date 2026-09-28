@@ -5,4 +5,4 @@
 - [x] Build the complete design-only homepage
 - [x] Add GSAP scroll storytelling and reduced-motion behavior
 - [x] Add an SSR-safe interactive Three.js artifact scene
-- [ ] Verify desktop and mobile rendering, interactions, and errors
+- [x] Verify desktop and mobile rendering, interactions, and errors
