@@ -9,4 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep the Aroo homepage's GSAP timelines scoped through `useGSAP`, and keep Three.js browser initialization inside effects so server rendering remains safe.
+- Keep the Aroo homepage's GSAP timelines inside a scoped `gsap.context()` with cleanup, and keep Three.js browser initialization inside effects so server rendering remains safe.

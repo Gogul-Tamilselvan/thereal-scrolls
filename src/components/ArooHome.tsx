@@ -1,5 +1,4 @@
-import { useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
@@ -9,7 +8,7 @@ import artisanImage from "../assets/artisan-craft.jpg";
 import collectionImage from "../assets/material-collection.jpg";
 import sketchImage from "../assets/sketch-process.jpg";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);
 
 const specialties = [
   ["01", "Custom idols", "Sculptures formed around your reference, scale, and sacred intent."],
@@ -34,8 +33,11 @@ export function ArooHome() {
   const root = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useGSAP(
-    () => {
+  useEffect(() => {
+    const rootElement = root.current;
+    if (!rootElement) return;
+
+    const context = gsap.context(() => {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
 
@@ -73,9 +75,10 @@ export function ArooHome() {
           scrollTrigger: { trigger: ".process-stage", start: "top top", end: "+=1200", pin: true, scrub: 1 },
         });
       }
-    },
-    { scope: root },
-  );
+    }, rootElement);
+
+    return () => context.revert();
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
