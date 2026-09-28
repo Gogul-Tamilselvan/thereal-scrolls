@@ -6,5 +6,5 @@
 - [x] Add GSAP scroll storytelling and reduced-motion behavior
 - [x] Add an SSR-safe interactive Three.js artifact scene
 - [x] Verify desktop and mobile rendering, interactions, and errors
-- [ ] Replace the initial design with the selected Ancestral Archive direction
-- [ ] Verify the redesigned desktop and mobile experience
+- [x] Replace the initial design with the selected Ancestral Archive direction
+- [x] Verify the redesigned desktop and mobile experience
