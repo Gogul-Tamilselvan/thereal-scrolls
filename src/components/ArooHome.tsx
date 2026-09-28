@@ -34,6 +34,7 @@ function Monogram() {
 
 export function ArooHome() {
   const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
