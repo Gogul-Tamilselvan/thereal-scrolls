@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the Aroo homepage's GSAP timelines scoped through `useGSAP`, and keep Three.js browser initialization inside effects so server rendering remains safe.
