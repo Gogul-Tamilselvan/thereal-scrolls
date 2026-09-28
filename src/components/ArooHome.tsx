@@ -48,7 +48,7 @@ export function ArooHome() {
         ScrollTrigger.create({
           trigger: section,
           start: index === 0 ? "top top" : "top 55%",
-          end: "bottom 55%",
+          end: index === chapters.length - 1 ? "bottom top" : "bottom 55%",
           onToggle: (self) => { if (self.isActive) setActive(index); },
         });
       });
