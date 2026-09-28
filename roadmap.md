@@ -10,3 +10,4 @@
 - [x] Verify the redesigned desktop and mobile experience
 - [x] Switch to a white background with brown shades throughout
 - [x] Adopt a vintage type system (Bodoni Moda, Cinzel, Libre Baskerville) and rebalance button/label spacing
+- [x] Deepen the ancient character with Uncial Antiqua, Marcellus SC, and Cormorant Garamond
