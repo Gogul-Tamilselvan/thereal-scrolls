@@ -22,10 +22,10 @@ const materials = ["3D printed", "Brass", "Copper", "Silver", "Panchaloga"];
 
 const chapters = [
   { id: "overture", numeral: "·", label: "Overture" },
-  { id: "archive", numeral: "I", label: "The archive" },
-  { id: "making", numeral: "II", label: "The making" },
-  { id: "atelier", numeral: "III", label: "The atelier" },
-  { id: "contact", numeral: "IV", label: "Correspondence" },
+  { id: "archive", numeral: "I", label: "Archive" },
+  { id: "making", numeral: "II", label: "Making" },
+  { id: "atelier", numeral: "III", label: "Atelier" },
+  { id: "contact", numeral: "IV", label: "Contact" },
 ];
 
 function Monogram() {
@@ -152,7 +152,7 @@ export function ArooHome() {
       </section>
 
       <section id="archive" data-chapter className="bg-background py-28 md:py-44">
-        <div className="mx-auto max-w-[1500px] px-5 md:px-10">
+        <div className="mx-auto max-w-[1500px] px-5 md:px-10 md:pr-44">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-4" data-reveal><p className="folio-index">Folio I · The archive</p><h2 className="mt-7 font-display text-6xl leading-[0.86] md:text-8xl">Matter<br /><em>remembers.</em></h2></div>
             <div className="lg:col-span-8 lg:pt-28" data-reveal><p className="max-w-2xl font-display text-3xl leading-snug md:text-5xl">Five materials. Each holds light, time, and touch differently.</p></div>
@@ -165,7 +165,7 @@ export function ArooHome() {
       </section>
 
       <section id="making" data-chapter className="bg-ink py-28 text-ink-foreground md:py-44">
-        <div className="mx-auto max-w-[1500px] px-5 md:px-10">
+        <div className="mx-auto max-w-[1500px] px-5 md:px-10 md:pr-44">
           <div className="grid gap-16 lg:grid-cols-12">
             <div className="lg:col-span-7" data-reveal>
               <p className="folio-index text-bronze">Folio II · The making</p>
@@ -180,7 +180,7 @@ export function ArooHome() {
       </section>
 
       <section id="atelier" data-chapter className="bg-background py-28 md:py-44">
-        <div className="mx-auto grid max-w-[1500px] gap-16 px-5 md:px-10 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[1500px] gap-16 px-5 md:px-10 md:pr-44 lg:grid-cols-12">
           <figure className="relative h-[72vh] min-h-[560px] overflow-hidden lg:col-span-7" data-reveal><img data-parallax src={artisanImage} width={1600} height={1072} alt="Hands finishing the surface of a bronze deity" className="h-[115%] w-full object-cover" /><figcaption className="absolute right-0 top-0 bg-background px-5 py-4 text-[9px] uppercase tracking-[0.2em]">Hand finishing · Madurai atelier</figcaption></figure>
           <div className="flex flex-col justify-between lg:col-span-5 lg:py-12" data-reveal>
             <div><p className="folio-index">Folio III · The atelier</p><blockquote className="mt-10 font-display text-5xl leading-[0.98] md:text-7xl">The machine finds the measure. The hand finds the <em>spirit.</em></blockquote></div>
@@ -190,11 +190,11 @@ export function ArooHome() {
       </section>
 
       <section className="border-y border-foreground/15 bg-background py-24 md:py-32">
-        <div className="mx-auto grid max-w-[1500px] gap-10 px-5 md:px-10 lg:grid-cols-12" data-reveal><p className="folio-index lg:col-span-3">Folio IV · Passage</p><h2 className="font-display text-5xl leading-none md:text-7xl lg:col-span-6">Made in India.<br /><em>Sent worldwide.</em></h2><p className="max-w-xs self-end leading-7 text-muted-foreground lg:col-span-3">Carefully packed, documented, and shipped across India and around the world.</p></div>
+        <div className="mx-auto grid max-w-[1500px] gap-10 px-5 md:px-10 md:pr-44 lg:grid-cols-12" data-reveal><p className="folio-index lg:col-span-3">Folio IV · Passage</p><h2 className="font-display text-5xl leading-none md:text-7xl lg:col-span-6">Made in India.<br /><em>Sent worldwide.</em></h2><p className="max-w-xs self-end leading-7 text-muted-foreground lg:col-span-3">Carefully packed, documented, and shipped across India and around the world.</p></div>
       </section>
 
       <footer id="contact" data-chapter className="bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-[1500px] px-5 pb-10 pt-28 md:px-10 md:pt-44">
+        <div className="mx-auto max-w-[1500px] px-5 pb-10 pt-28 md:px-10 md:pr-44 md:pt-44">
           <p className="folio-index text-bronze">Private commissions · Open</p>
           <div className="mt-10 grid gap-16 border-b border-ink-border pb-24 lg:grid-cols-12 lg:items-end" data-reveal>
             <h2 className="font-display text-6xl leading-[0.8] md:text-9xl lg:col-span-9">Bring a sacred<br />form <em className="text-bronze">to life.</em></h2>
