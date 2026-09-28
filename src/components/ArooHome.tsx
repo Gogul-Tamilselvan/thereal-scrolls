@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
 import { ThreeArtifact } from "./ThreeArtifact";
 import heroImage from "../assets/nataraja-hero.jpg";
 import artisanImage from "../assets/artisan-craft.jpg";
@@ -10,23 +10,18 @@ import sketchImage from "../assets/sketch-process.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const specialties = [
-  ["01", "Custom idols", "Sculptures formed around your reference, scale, and sacred intent."],
-  ["02", "Digital sculpting", "Traditional iconography resolved through precise 3D modelling."],
-  ["03", "Metal casting", "Brass, copper, silver, and Panchaloga poured by experienced hands."],
-  ["04", "Final character", "Patina, polish, ornament, and finish made distinctly yours."],
+const process = [
+  ["01", "Reference", "A photograph, drawing, or inherited memory begins the work."],
+  ["02", "Digital model", "Proportion and iconography are resolved with exacting precision."],
+  ["03", "Master form", "The digital study becomes an object the foundry can read."],
+  ["04", "Metal casting", "Brass, copper, silver, or Panchaloga enters the mould."],
+  ["05", "Hand finish", "Patina, polish, and ornament give the figure its final character."],
 ];
 
-const process = ["Reference", "3D model", "Master print", "Metal casting", "Hand finish"];
 const materials = ["3D printed", "Brass", "Copper", "Silver", "Panchaloga"];
 
-function Mark() {
-  return (
-    <a href="#top" className="group flex items-center gap-3" aria-label="Aroo Artifacts home">
-      <span className="grid size-9 place-items-center border border-primary text-sm text-primary transition-transform group-hover:rotate-45">✦</span>
-      <span className="font-display text-lg uppercase tracking-[0.16em]">Aroo Artifacts</span>
-    </a>
-  );
+function Monogram() {
+  return <span className="grid size-9 place-items-center border border-bronze font-display text-xl italic text-bronze">A</span>;
 }
 
 export function ArooHome() {
@@ -34,225 +29,141 @@ export function ArooHome() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const rootElement = root.current;
-    if (!rootElement) return;
+    const element = root.current;
+    if (!element) return;
 
     const context = gsap.context(() => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      gsap.from(".hero-reveal", {
-        y: 44,
+      gsap.from("[data-intro]", {
+        y: 54,
         autoAlpha: 0,
-        duration: 1.2,
-        stagger: 0.12,
-        ease: "power3.out",
+        duration: 1.25,
+        stagger: 0.1,
+        ease: "power4.out",
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-        gsap.from(element, {
-          y: 56,
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((item) => {
+        gsap.from(item, {
+          y: 58,
           autoAlpha: 0,
-          duration: 1,
+          duration: 1.1,
           ease: "power3.out",
-          scrollTrigger: { trigger: element, start: "top 84%", once: true },
+          scrollTrigger: { trigger: item, start: "top 86%", once: true },
         });
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((element) => {
-        gsap.fromTo(
-          element,
-          { yPercent: -6 },
-          { yPercent: 8, ease: "none", scrollTrigger: { trigger: element.parentElement, start: "top bottom", end: "bottom top", scrub: 1 } },
-        );
-      });
-
-      const processTrack = document.querySelector<HTMLElement>(".process-track");
-      if (processTrack && window.innerWidth >= 900) {
-        gsap.to(processTrack, {
-          xPercent: -36,
+      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((item) => {
+        gsap.fromTo(item, { yPercent: -7 }, {
+          yPercent: 7,
           ease: "none",
-          scrollTrigger: { trigger: ".process-stage", start: "top top", end: "+=1200", pin: true, scrub: 1 },
+          scrollTrigger: { trigger: item.parentElement, start: "top bottom", end: "bottom top", scrub: 1.2 },
         });
-      }
-    }, rootElement);
+      });
+
+      gsap.to("[data-seal]", {
+        rotation: 90,
+        ease: "none",
+        scrollTrigger: { trigger: "[data-seal]", start: "top bottom", end: "bottom top", scrub: 1 },
+      });
+    }, element);
 
     return () => context.revert();
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <main ref={root} id="top" className="overflow-clip bg-background text-foreground">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-[1480px] items-center justify-between px-5 md:px-10">
-          <Mark />
-          <nav className="hidden items-center gap-8 text-xs uppercase tracking-[0.18em] lg:flex" aria-label="Primary navigation">
-            <a className="nav-link" href="#collection">Collection</a>
-            <a className="nav-link" href="#craft">Craft</a>
-            <a className="nav-link" href="#story">Our story</a>
-            <a className="nav-link" href="#contact">Contact</a>
+      <header className="absolute inset-x-0 top-0 z-50 text-ink-foreground">
+        <div className="mx-auto grid h-24 max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-10">
+          <button className="justify-self-start text-xs uppercase tracking-[0.22em] lg:hidden" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label="Toggle navigation">
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+          <nav className="hidden gap-8 text-[11px] uppercase tracking-[0.18em] lg:flex" aria-label="Primary navigation">
+            <a href="#archive" className="nav-link">Archive</a><a href="#making" className="nav-link">Making</a><a href="#atelier" className="nav-link">Atelier</a>
           </nav>
-          <div className="flex items-center gap-2">
-            <a href="#collection" className="icon-button" aria-label="View collection"><ShoppingBag size={18} strokeWidth={1.5} /></a>
-            <button className="icon-button lg:hidden" onClick={() => setMenuOpen((value) => !value)} aria-label="Toggle navigation" aria-expanded={menuOpen}>
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+          <a href="#top" className="flex items-center gap-3 justify-self-center" aria-label="Aroo Artifacts home"><Monogram /><span className="hidden font-display text-lg md:inline">Aroo Artifacts</span></a>
+          <a href="#contact" className="justify-self-end text-[11px] uppercase tracking-[0.18em]">Commission <span aria-hidden="true">↗</span></a>
         </div>
-        {menuOpen && (
-          <nav className="border-t border-border bg-background px-5 py-7 lg:hidden" aria-label="Mobile navigation">
-            <div className="flex flex-col gap-5 font-display text-3xl">
-              <a href="#collection" onClick={closeMenu}>Collection</a>
-              <a href="#craft" onClick={closeMenu}>Craft</a>
-              <a href="#story" onClick={closeMenu}>Our story</a>
-              <a href="#contact" onClick={closeMenu}>Contact</a>
-            </div>
-          </nav>
-        )}
+        {menuOpen && <nav className="mx-5 border-y border-ink-border bg-ink px-6 py-8 font-display text-3xl" aria-label="Mobile navigation"><div className="flex flex-col gap-5"><a href="#archive" onClick={() => setMenuOpen(false)}>Archive</a><a href="#making" onClick={() => setMenuOpen(false)}>Making</a><a href="#atelier" onClick={() => setMenuOpen(false)}>Atelier</a><a href="#contact" onClick={() => setMenuOpen(false)}>Commission</a></div></nav>}
       </header>
 
-      <section className="relative min-h-[940px] pt-20 md:min-h-screen" aria-labelledby="hero-title">
-        <div className="absolute inset-0 top-20 opacity-55"><ThreeArtifact /></div>
-        <div className="relative mx-auto grid min-h-[860px] max-w-[1480px] grid-cols-1 items-center px-5 py-16 md:px-10 lg:grid-cols-[1fr_0.86fr_0.44fr] lg:py-8">
-          <div className="relative z-10 self-center lg:pr-6">
-            <p className="hero-reveal mb-7 flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-muted-foreground">
-              <span className="h-px w-12 bg-primary" /> Madurai · India
-            </p>
-            <h1 id="hero-title" className="hero-reveal max-w-4xl font-display text-[clamp(4.2rem,10vw,9.6rem)] leading-[0.78] uppercase">
-              Divine<br /><span className="ml-[0.32em] italic text-primary">Artistry</span>
+      <section className="relative min-h-[860px] bg-ink text-ink-foreground lg:min-h-screen" aria-labelledby="hero-title">
+        <div className="absolute inset-0 opacity-30"><ThreeArtifact /></div>
+        <div className="relative mx-auto grid min-h-[860px] max-w-[1600px] grid-cols-1 items-center px-5 pb-16 pt-32 md:px-10 lg:min-h-screen lg:grid-cols-12 lg:gap-0 lg:py-24">
+          <div className="relative z-20 lg:col-span-5 lg:pr-8">
+            <p data-intro className="mb-10 text-[10px] uppercase tracking-[0.3em] text-bronze">Archive of sacred form · Madurai</p>
+            <h1 id="hero-title" data-intro className="font-display text-[clamp(5rem,10vw,10rem)] leading-[0.72]">
+              Aroo<br /><span className="ml-[0.16em] font-light italic text-bronze">Artifacts</span>
             </h1>
-            <p className="hero-reveal mt-9 max-w-md font-body text-lg leading-relaxed text-muted-foreground">
-              Ancient iconography, shaped through contemporary precision. We bring sacred forms to life in metal and matter.
-            </p>
-            <div className="hero-reveal mt-10 flex flex-wrap items-center gap-6">
-              <a href="#collection" className="primary-action">Explore the collection <ArrowUpRight size={17} /></a>
-              <a href="#custom" className="text-link">Commission a piece</a>
-            </div>
+            <p data-intro className="mt-12 max-w-sm text-base leading-7 text-ink-muted">Sacred sculpture shaped between inherited knowledge and contemporary precision. Authored by history. Finished by hand.</p>
+            <a data-intro href="#archive" className="folio-link mt-10">Enter the archive <span className="h-px w-12 bg-current transition-all duration-500 group-hover:w-24" /></a>
           </div>
-          <figure className="hero-reveal relative mx-auto mt-12 h-[580px] w-full max-w-[510px] overflow-hidden border-x border-primary/30 lg:mt-0 lg:h-[78vh] lg:max-h-[840px]">
-            <img src={heroImage} alt="Bronze Nataraja sculpture with an ornate ring of fire" width={1200} height={1600} className="h-full w-full object-cover object-center mix-blend-multiply" />
-            <figcaption className="absolute bottom-0 left-0 border-t border-r border-primary/30 bg-background/90 px-5 py-4 text-[10px] uppercase tracking-[0.2em]">The cosmic dancer · Bronze study</figcaption>
-          </figure>
-          <div className="hidden h-[78vh] max-h-[840px] flex-col items-center justify-between py-3 lg:flex">
-            <span className="writing-vertical text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Sculpture · Casting · Finish</span>
-            <a href="#craft" className="grid size-14 place-items-center rounded-full border border-primary text-primary transition-colors hover:bg-primary hover:text-primary-foreground" aria-label="Scroll to craft"><ArrowDown size={19} /></a>
+
+          <div data-intro className="relative mt-16 min-h-[520px] lg:col-span-7 lg:mt-0 lg:h-[76vh] lg:min-h-[650px]">
+            <figure className="absolute inset-y-0 left-[8%] right-0 overflow-hidden bg-muted lg:left-[12%]">
+              <img src={heroImage} width={1200} height={1600} alt="Bronze Nataraja sculpture encircled by flame" className="h-full w-full object-cover object-center opacity-90" />
+              <div className="absolute inset-0 bg-ink/15" />
+              <figcaption className="absolute right-0 top-0 border-b border-l border-ink-border bg-ink/90 px-5 py-4 text-[9px] uppercase tracking-[0.2em]">Plate 001 · Nataraja study</figcaption>
+            </figure>
+            <figure className="absolute -bottom-8 left-0 z-20 h-56 w-44 border-[10px] border-ink bg-ink shadow-archive md:h-72 md:w-56 lg:-left-8">
+              <img src={artisanImage} width={1600} height={1072} alt="Artisan working a bronze sculpture by hand" className="h-full w-full object-cover" />
+            </figure>
+            <div data-seal className="absolute right-[-2.5rem] top-10 z-30 grid size-32 place-items-center rounded-full border border-bronze text-center text-[9px] uppercase tracking-[0.2em] text-bronze md:right-[-1rem] md:size-40">Model · Mould<br />Metal · Hand</div>
           </div>
+          <a href="#archive" className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-bronze lg:block" aria-label="Scroll to archive"><ArrowDown size={20} /></a>
         </div>
       </section>
 
-      <section id="craft" className="border-y border-border bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-[1480px] px-5 py-28 md:px-10 md:py-40">
-          <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr]">
-            <div data-reveal>
-              <p className="section-index text-bronze">I · Disciplines</p>
-              <h2 className="mt-8 font-display text-5xl leading-[0.95] md:text-7xl">Four crafts.<br /><em>One devotion.</em></h2>
-            </div>
-            <div className="divide-y divide-ink-border border-y border-ink-border">
-              {specialties.map(([number, title, copy]) => (
-                <article key={number} data-reveal className="group grid gap-4 py-8 md:grid-cols-[70px_1fr_1.1fr] md:items-baseline md:py-10">
-                  <span className="text-xs tracking-[0.2em] text-bronze">{number}</span>
-                  <h3 className="font-display text-3xl transition-transform duration-500 group-hover:translate-x-2 md:text-4xl">{title}</h3>
-                  <p className="max-w-md text-sm leading-7 text-ink-muted">{copy}</p>
-                </article>
-              ))}
-            </div>
+      <section id="archive" className="bg-background py-28 md:py-44">
+        <div className="mx-auto max-w-[1500px] px-5 md:px-10">
+          <div className="grid gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-4" data-reveal><p className="folio-index">Folio I · The archive</p><h2 className="mt-7 font-display text-6xl leading-[0.86] md:text-8xl">Matter<br /><em>remembers.</em></h2></div>
+            <div className="lg:col-span-8 lg:pt-28" data-reveal><p className="max-w-2xl font-display text-3xl leading-snug md:text-5xl">Five materials. Each holds light, time, and touch differently.</p></div>
           </div>
-        </div>
-      </section>
-
-      <section className="process-stage min-h-screen bg-parchment">
-        <div className="process-track flex min-h-screen w-[142%] items-center gap-16 px-[6vw] md:gap-24">
-          <div className="w-[72vw] shrink-0 md:w-[36vw]" data-reveal>
-            <p className="section-index">II · The making</p>
-            <h2 className="mt-7 font-display text-6xl leading-[0.88] md:text-8xl">Your vision.<br /><em>Our hands.</em></h2>
-            <p className="mt-8 max-w-md leading-7 text-muted-foreground">Each commission begins as a conversation and travels through five exacting stages.</p>
-          </div>
-          <figure className="relative h-[62vh] w-[62vw] shrink-0 overflow-hidden md:w-[38vw]">
-            <img data-parallax src={sketchImage} loading="lazy" alt="Sculptor's desk with a deity drawing, maquette, and tools" width={1408} height={1008} className="h-[115%] w-full object-cover" />
-          </figure>
-          <ol className="flex w-[72vw] shrink-0 flex-col border-l border-primary md:w-[38vw]">
-            {process.map((step, index) => (
-              <li key={step} className="flex items-center gap-7 border-b border-border py-6 pl-6 first:border-t">
-                <span className="font-display text-3xl text-primary">0{index + 1}</span>
-                <span className="font-display text-3xl md:text-5xl">{step}</span>
-              </li>
-            ))}
+          <figure className="relative mt-20 h-[62vh] min-h-[520px] overflow-hidden" data-reveal><img data-parallax src={collectionImage} width={1600} height={1000} alt="Sacred figures formed in resin and several metals" className="h-[115%] w-full object-cover" /><figcaption className="absolute bottom-0 left-0 bg-background px-5 py-4 text-[9px] uppercase tracking-[0.2em]">Comparative material study · Five states</figcaption></figure>
+          <ol className="grid border-b border-foreground/20 md:grid-cols-5">
+            {materials.map((material, index) => <li key={material} className="flex items-baseline justify-between border-t border-foreground/20 py-5 md:border-r md:px-5 md:last:border-r-0"><span className="font-display text-2xl">{material}</span><span className="text-[10px] text-primary">0{index + 1}</span></li>)}
           </ol>
         </div>
       </section>
 
-      <section id="collection" className="bg-background py-28 md:py-44">
-        <div className="mx-auto max-w-[1480px] px-5 md:px-10">
-          <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end" data-reveal>
-            <div><p className="section-index">III · Material archive</p><h2 className="mt-7 font-display text-6xl md:text-8xl">Forms of <em>matter</em></h2></div>
-            <p className="max-w-sm leading-7 text-muted-foreground">Five materials, each holding light, age, and devotion in a different way.</p>
-          </div>
-          <figure className="relative h-[58vh] min-h-[520px] overflow-hidden border border-border" data-reveal>
-            <img data-parallax src={collectionImage} loading="lazy" alt="Five sacred sculptures in resin, brass, copper, silver, and Panchaloga" width={1600} height={1008} className="h-[116%] w-full object-cover" />
-          </figure>
-          <div className="grid grid-cols-2 border-x border-b border-border md:grid-cols-5">
-            {materials.map((material, index) => (
-              <a key={material} href="#custom" className="group flex min-h-28 items-end justify-between border-r border-border p-4 last:border-r-0 md:p-6">
-                <span className="font-display text-xl md:text-2xl">{material}</span><span className="text-xs text-primary">0{index + 1}</span>
-              </a>
-            ))}
+      <section id="making" className="bg-ink py-28 text-ink-foreground md:py-44">
+        <div className="mx-auto max-w-[1500px] px-5 md:px-10">
+          <div className="grid gap-16 lg:grid-cols-12">
+            <div className="lg:col-span-7" data-reveal>
+              <p className="folio-index text-bronze">Folio II · The making</p>
+              <h2 className="mt-7 font-display text-6xl leading-[0.84] md:text-9xl">From memory<br />to <em className="text-bronze">metal.</em></h2>
+              <figure className="mt-16 h-[62vh] min-h-[500px] overflow-hidden"><img data-parallax src={sketchImage} width={1400} height={1000} alt="Sculptor's table with deity drawing and tools" className="h-[115%] w-full object-cover" /></figure>
+            </div>
+            <ol className="self-end border-t border-ink-border lg:col-span-5" data-reveal>
+              {process.map(([number, title, copy]) => <li key={number} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-ink-border py-7"><span className="text-[10px] text-bronze">{number}</span><div><h3 className="font-display text-3xl">{title}</h3><p className="mt-3 max-w-sm text-sm leading-6 text-ink-muted">{copy}</p></div></li>)}
+            </ol>
           </div>
         </div>
       </section>
 
-      <section id="story" className="grid min-h-screen bg-ink text-ink-foreground lg:grid-cols-2">
-        <figure className="relative min-h-[65vh] overflow-hidden"><img data-parallax src={artisanImage} loading="lazy" alt="Artisan hand-finishing a bronze deity sculpture" width={1600} height={1072} className="absolute inset-0 h-[116%] w-full object-cover" /></figure>
-        <div className="flex items-center px-6 py-24 md:px-16 lg:px-20">
-          <div data-reveal>
-            <p className="section-index text-bronze">IV · The atelier</p>
-            <blockquote className="mt-10 font-display text-5xl leading-[1.02] md:text-7xl">Precision meets <em>tradition.</em></blockquote>
-            <p className="mt-10 max-w-lg leading-8 text-ink-muted">Technology gives us accuracy. The hand gives the object its spirit. At Aroo, neither is complete without the other.</p>
-            <div className="mt-14 grid grid-cols-2 gap-px bg-ink-border border border-ink-border">
-              {[["01", "Made to measure"], ["02", "End-to-end craft"], ["03", "Material integrity"], ["04", "Finished by hand"]].map(([num, label]) => (
-                <div key={num} className="bg-ink p-5 md:p-7"><span className="text-xs text-bronze">{num}</span><p className="mt-8 font-display text-xl">{label}</p></div>
-              ))}
-            </div>
+      <section id="atelier" className="bg-background py-28 md:py-44">
+        <div className="mx-auto grid max-w-[1500px] gap-16 px-5 md:px-10 lg:grid-cols-12">
+          <figure className="relative h-[72vh] min-h-[560px] overflow-hidden lg:col-span-7" data-reveal><img data-parallax src={artisanImage} width={1600} height={1072} alt="Hands finishing the surface of a bronze deity" className="h-[115%] w-full object-cover" /><figcaption className="absolute right-0 top-0 bg-background px-5 py-4 text-[9px] uppercase tracking-[0.2em]">Hand finishing · Madurai atelier</figcaption></figure>
+          <div className="flex flex-col justify-between lg:col-span-5 lg:py-12" data-reveal>
+            <div><p className="folio-index">Folio III · The atelier</p><blockquote className="mt-10 font-display text-5xl leading-[0.98] md:text-7xl">The machine finds the measure. The hand finds the <em>spirit.</em></blockquote></div>
+            <p className="mt-12 max-w-md leading-7 text-muted-foreground">Digital sculpting gives every proportion clarity. Casting and hand finishing give every surface its singular life. Neither is complete without the other.</p>
           </div>
         </div>
       </section>
 
-      <section id="custom" className="bg-parchment py-28 md:py-44">
-        <div className="mx-auto max-w-[1480px] px-5 md:px-10">
-          <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-            <div data-reveal>
-              <p className="section-index">V · Private commissions</p>
-              <h2 className="mt-8 font-display text-6xl leading-[0.9] md:text-8xl">Bring your idol <em>to life.</em></h2>
-            </div>
-            <div data-reveal>
-              <div className="grid grid-cols-2 border-l border-t border-border">
-                {["Share a reference", "Choose dimensions", "Select material", "Shape every detail"].map((item, index) => (
-                  <div key={item} className="min-h-36 border-r border-b border-border p-5 md:p-7"><span className="text-xs text-primary">0{index + 1}</span><p className="mt-8 font-display text-xl md:text-2xl">{item}</p></div>
-                ))}
-              </div>
-              <a href="#contact" className="primary-action mt-8">Begin on WhatsApp <ArrowUpRight size={17} /></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-background">
-        <div className="mx-auto grid max-w-[1480px] gap-10 px-5 py-24 md:grid-cols-[0.7fr_1.3fr] md:px-10 md:py-32">
-          <p className="section-index" data-reveal>VI · From here to anywhere</p>
-          <div data-reveal><h2 className="font-display text-5xl md:text-7xl">Made in India.<br /><em>Sent worldwide.</em></h2><p className="mt-7 max-w-xl leading-7 text-muted-foreground">Carefully packed, documented, and shipped across India and around the world.</p></div>
-        </div>
+      <section className="border-y border-foreground/15 bg-background py-24 md:py-32">
+        <div className="mx-auto grid max-w-[1500px] gap-10 px-5 md:px-10 lg:grid-cols-12" data-reveal><p className="folio-index lg:col-span-3">Folio IV · Passage</p><h2 className="font-display text-5xl leading-none md:text-7xl lg:col-span-6">Made in India.<br /><em>Sent worldwide.</em></h2><p className="max-w-xs self-end leading-7 text-muted-foreground lg:col-span-3">Carefully packed, documented, and shipped across India and around the world.</p></div>
       </section>
 
       <footer id="contact" className="bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-[1480px] px-5 pb-8 pt-28 md:px-10 md:pt-40">
-          <p className="section-index text-bronze">VII · Begin a conversation</p>
-          <div className="mt-8 flex flex-col gap-10 border-b border-ink-border pb-20 md:flex-row md:items-end md:justify-between">
-            <h2 className="max-w-4xl font-display text-6xl leading-[0.86] md:text-9xl">Let’s create<br /><em>something sacred.</em></h2>
-            <a href="mailto:hello@arooartifacts.com" className="grid size-24 shrink-0 place-items-center rounded-full border border-bronze text-bronze transition-colors hover:bg-bronze hover:text-ink" aria-label="Email Aroo Artifacts"><ArrowUpRight size={30} strokeWidth={1.2} /></a>
+        <div className="mx-auto max-w-[1500px] px-5 pb-10 pt-28 md:px-10 md:pt-44">
+          <p className="folio-index text-bronze">Private commissions · Open</p>
+          <div className="mt-10 grid gap-16 border-b border-ink-border pb-24 lg:grid-cols-12 lg:items-end" data-reveal>
+            <h2 className="font-display text-6xl leading-[0.8] md:text-9xl lg:col-span-9">Bring a sacred<br />form <em className="text-bronze">to life.</em></h2>
+            <a href="mailto:hello@arooartifacts.com" className="group flex items-center justify-between border-y border-bronze py-5 font-display text-2xl text-bronze lg:col-span-3">Begin a conversation <ArrowUpRight size={23} strokeWidth={1.2} /></a>
           </div>
-          <div className="grid gap-10 py-10 text-sm text-ink-muted md:grid-cols-3">
-            <Mark /><p>Madurai, Tamil Nadu<br />India</p><div className="md:text-right"><a className="block text-ink-foreground" href="mailto:hello@arooartifacts.com">hello@arooartifacts.com</a><p className="mt-2">© 2026 Aroo Artifacts</p></div>
-          </div>
+          <div className="grid gap-8 py-10 text-sm text-ink-muted md:grid-cols-3 md:items-end"><a href="#top" className="flex items-center gap-3 text-ink-foreground"><Monogram /><span className="font-display text-xl">Aroo Artifacts</span></a><p>Madurai, Tamil Nadu<br />India</p><div className="md:text-right"><a className="text-ink-foreground" href="mailto:hello@arooartifacts.com">hello@arooartifacts.com</a><p className="mt-2">© 2026 Aroo Artifacts</p></div></div>
         </div>
       </footer>
     </main>
