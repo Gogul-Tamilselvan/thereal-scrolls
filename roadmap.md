@@ -8,3 +8,5 @@
 - [x] Verify desktop and mobile rendering, interactions, and errors
 - [x] Replace the initial design with the selected Ancestral Archive direction
 - [x] Verify the redesigned desktop and mobile experience
+- [x] Switch to a white background with brown shades throughout
+- [x] Adopt a vintage type system (Bodoni Moda, Cinzel, Libre Baskerville) and rebalance button/label spacing

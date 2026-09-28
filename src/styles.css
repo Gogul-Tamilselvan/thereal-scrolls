@@ -19,8 +19,9 @@
  */
 
 @theme inline {
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-body: "Work Sans", Arial, sans-serif;
+  --font-display: "Bodoni Moda", "Playfair Display", Georgia, serif;
+  --font-body: "Libre Baskerville", Georgia, serif;
+  --font-label: "Cinzel", Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
